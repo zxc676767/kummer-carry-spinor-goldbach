@@ -1,0 +1,39 @@
+# External reference repositories and binary archives
+fixed-denominator-dedekind-sums/
+gpt_lean4_bundles/
+*.zip
+*.tar.gz
+*.7z
+
+# LaTeX build intermediates and outputs
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.pdf
+
+# Lean 4 / Lake / Elan local toolchain and build artifacts
+.elan/
+.lake/
+build/
+*.olean
+*.ilean
+*.trace
+
+# .NET / C# / OS temporary files
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+.DS_Store
+Thumbs.db
+*~
+*.tmp
