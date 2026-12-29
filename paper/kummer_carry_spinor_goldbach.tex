@@ -122,7 +122,7 @@ On an ostensibly unrelated front, Gel'fond~\cite{Gelfond1968} initiated in 1968 
 \end{equation}
 Whereas $S(\alpha)$ exhibits macroscopic spikes of magnitude $\frac{\mu(q)}{\varphi(q)}\cdot 2N$ at every reduced fraction $a/q$ with squarefree $q$, the Thue--Morse prime sum $S_{\TM}(\alpha) := \sum_{1 \le n < 2N} \Lambda(n)(-1)^{s_2(n)}e(n\alpha)$ has \emph{no major-arc peaks anywhere on $\TT$}.
 
-In the existing literature~\cite{DrmotaMauduitRivat2009,FouvryMauduit1996,MauduitRivat2010,MauduitRivat2015,Swaenepoel2020}, the estimate~\eqref{eq:MR} and its extensions have been applied to study primes or additive representations \emph{restricted} to prescribed digital sets (for instance, primes satisfying $s_2(p) \equiv a \pmod m$). If one attempts to apply~\eqref{eq:MR} directly to the unrestricted Goldbach problem by considering $\int_0^1 S_{\TM}(\alpha)^2 e(-2N\alpha)\,d\alpha = \sum_{m+n=2N}\Lambda(m)\Lambda(n)(-1)^{s_2(m)+s_2(n)}$, the summands oscillate unpredictably in sign because $s_2(m) + s_2(n) \not\equiv s_2(m+n) \pmod 2$ whenever binary addition generates an odd number of carries, destroying positivity of the representation count.
+In the existing literature~\cite{Cumberbatch2024,DrmotaMauduitRivat2009,FouvryMauduit1996,MauduitRivat2010,MauduitRivat2015,Swaenepoel2020}, the estimate~\eqref{eq:MR} and its extensions have been applied to study primes or additive representations \emph{restricted} to prescribed digital sets (for instance, primes satisfying $s_2(p) \equiv a \pmod m$). If one attempts to apply~\eqref{eq:MR} directly to the unrestricted Goldbach problem by considering $\int_0^1 S_{\TM}(\alpha)^2 e(-2N\alpha)\,d\alpha = \sum_{m+n=2N}\Lambda(m)\Lambda(n)(-1)^{s_2(m)+s_2(n)}$, the summands oscillate unpredictably in sign because $s_2(m) + s_2(n) \not\equiv s_2(m+n) \pmod 2$ whenever binary addition generates an odd number of carries, destroying positivity of the representation count.
 
 The starting point of the present work is that \emph{Kummer's $p$-adic carry theorem}~\cite{Kummer1852} at $p = 2$ cures this sign defect without sacrificing single-variable separation in the circle method. Specifically, $s_2(m) + s_2(n) - s_2(m+n) = \sum_{j \ge 1} c_j(m,n)$, where $c_j(m,n) \in \{0,1\}$ is the $j$-th binary carry. Crucially, once constrained to the Goldbach hyperplane $m + n = 2N$, \emph{every carry $c_j(m, 2N-m)$ collapses to a function of the single variable $m$ alone}, namely the $2^j$-periodic threshold indicator $\ind_{(m \bmod 2^j) > (2N \bmod 2^j)}$. Folding this carry parity into $m$ constructs a dual exponential sum $\widetilde{S}_{\carry,2N}(\alpha)$ whose circle integral against $S_{\TM}(\alpha)$ reproduces the \emph{unrestricted} classical count $R(2N)$ identically for every even integer $2N \ge 4$, while inheriting unconditional major-arc annihilation from~\eqref{eq:MR}.
 
@@ -676,6 +676,11 @@ Ann.\ Scuola Norm.\ Sup.\ Pisa Cl.\ Sci.\ (4) \textbf{28} (1999), no.~2, 341--36
 J.~Coquet,
 \emph{Power sums of digital sums},
 J.\ Number Theory \textbf{22} (1986), no.~2, 161--176.
+
+\bibitem{Cumberbatch2024}
+R.~Cumberbatch,
+\emph{Primes and the Goldbach conjecture with digital restrictions},
+preprint (2024), \texttt{arXiv:2402.07921}.
 
 \bibitem{DrmotaMauduitRivat2009}
 M.~Drmota, C.~Mauduit, and J.~Rivat,
