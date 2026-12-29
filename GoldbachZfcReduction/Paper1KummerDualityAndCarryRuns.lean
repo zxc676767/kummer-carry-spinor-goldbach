@@ -1,5 +1,5 @@
 /-
-Module 28: Complete Lean 4 Formalization of Paper 1 Sections 3–5 (`Lemma 3.1`, `Theorem 1.2`,
+Paper 1, Module 2: Complete Lean 4 Formalization of Paper 1 Sections 3–5 (`Lemma 3.1`, `Theorem 1.2`,
 `Theorem 1.3`, `Lemma 5.1`, and `Theorem 1.4`):
 Kummer's Base-2 Carry Identity, Hyperplane Threshold Decoupling, Continuous Circle-Method Duality,
 Unconditional Major-Arc Power-Saving Annihilation, Minor-Arc Singular-Series Transfer, Discrete

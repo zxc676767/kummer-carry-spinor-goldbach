@@ -1,5 +1,5 @@
 /-
-Module 27: Complete Lean 4 Formalization of Paper 1 Theorem 1.1 (`Section 2`):
+Paper 1, Module 1: Complete Lean 4 Formalization of Paper 1 Theorem 1.1 (`Section 2`):
 Direct-Sum Rank Barrier, Bond-Dimension-2 Spinor Carry-MPO, and `2^k` Walsh Parity Annihilation.
 
 Formalizes in the Lean 4 v4.15.0 + Mathlib4 kernel with zero `sorry`, zero `axiom`, zero `opaque`,

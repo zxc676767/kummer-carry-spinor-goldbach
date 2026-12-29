@@ -1,5 +1,5 @@
 /-
-Module 29: Complete Lean 4 Formalization of Paper 1 Sections 6–7 (`Theorem 1.5` and `Theorem 1.6`):
+Paper 1, Module 3: Complete Lean 4 Formalization of Paper 1 Sections 6–7 (`Theorem 1.5` and `Theorem 1.6`):
 Exact Riesz-Product Dyadic-Triadic Coset Identity, Sub-Square-Root Fractal Localization,
 Rudin-Shapiro Heisenberg Supremum Bound, Exact `L^4` Kurtosis `4/3`, and Bond-Dimension-4
 Borrow-Memory MPO.

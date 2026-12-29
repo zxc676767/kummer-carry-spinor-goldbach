@@ -214,6 +214,47 @@ public class Paper1Repro {
             Console.WriteLine(string.Format("Rank-4 Borrow MPO 2N={0,5}: BitwiseMismatches={1} | R_RS/2N={2:F6} vs Direct R/2N={3:F6} (Err={4:E2})",
                 X0, mpoErr, rFFT / X0, exactR / X0, Math.Abs(rFFT - exactR) / X0));
         }
+
+        Console.WriteLine("\n=== Section 7.1: 5-Smooth Dyadic Farey Arc Decay vs. Fractal Bulk (2N = 2^L, L = 12, 14, 16) ===");
+        foreach (int L in new int[] { 12, 14, 16 }) {
+            int X0 = 1 << L;
+            int Mfft = 1 << (L + 2);
+            double sqX = Math.Sqrt(X0);
+            bool[] isSmoothArc = new bool[Mfft];
+            foreach (int d in new int[] { 1, 3, 5 }) {
+                for (int r = 0; ; r++) {
+                    int q = d * (1 << r);
+                    if (q > (int)Math.Floor(sqX)) break;
+                    double bw = 1.0 / (q * sqX);
+                    for (int a = 0; a <= q; a++) {
+                        if (a > 0 && a < q && Gcd(a, q) != 1) continue;
+                        if ((a == 0 || a == q) && q > 1) continue;
+                        int kLo = Math.Max(0, (int)Math.Ceiling((a / (double)q - bw) * Mfft));
+                        int kHi = Math.Min(Mfft - 1, (int)Math.Floor((a / (double)q + bw) * Mfft));
+                        for (int k = kLo; k <= kHi; k++) isSmoothArc[k] = true;
+                    }
+                }
+            }
+            Complex[] bTM = new Complex[Mfft], bCarry = new Complex[Mfft];
+            for (int m = 2; m < X0; m++) {
+                if (lam[m] == 0) continue;
+                int carries = 0;
+                for (int j = 1; j <= L + 1; j++) { int mask = (1 << j) - 1; if ((m & mask) > (X0 & mask)) carries++; }
+                bTM[m] = new Complex(lam[m] * ((PopCount(m) % 2 == 0) ? 1.0 : -1.0), 0);
+                bCarry[m] = new Complex(lam[m] * (((PopCount(m) + carries) % 2 == 0) ? 1.0 : -1.0), 0);
+            }
+            FFT(bTM); FFT(bCarry);
+            double sgn2N = (PopCount(X0) % 2 == 0) ? 1.0 : -1.0;
+            double majKS = 0.0, minKS = 0.0, da = 1.0 / Mfft;
+            for (int k = 0; k < Mfft; k++) {
+                double ang = -2.0 * Math.PI * ((long)X0 * k % Mfft) / Mfft;
+                Complex ph = new Complex(Math.Cos(ang), Math.Sin(ang));
+                double vks = sgn2N * da * (bCarry[k] * bTM[k] * ph).Real;
+                if (isSmoothArc[k]) majKS += vks; else minKS += vks;
+            }
+            Console.WriteLine(string.Format("L={0,2} (2^L={1,5}): SmoothDyadic/2^L={2:+0.0000;-0.0000} ({3:F1}%), FractalBulk/2^L={4:+0.0000;-0.0000}",
+                L, X0, majKS / X0, 100.0 * majKS / (majKS + minKS), minKS / X0));
+        }
     }
 }
 "@
